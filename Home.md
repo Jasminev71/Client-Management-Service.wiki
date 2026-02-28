@@ -13,24 +13,28 @@ This enhanced version improves validation consistency, test isolation, and overa
 
 ---
 
+### Domain Models
 
-## Testing Strategy
+#### Contact
+- Unique contact ID (1–10 characters)
+- First and last name (1–10 characters)
+- Phone number (exactly 10 digits)
+- Address (1–30 characters)
 
-JUnit 5 was used for all unit testing.
+#### Task
+- Immutable task ID
+- Name  between 1-20 characters
+- Description between 1–50 characters
 
-Test coverage includes:
-
-- Constructor validation  
-- Setter validation  
-- Duplicate ID enforcement  
-- Update functionality  
-- Deletion behavior  
-- Exception handling  
-- Boundary condition testing  
-
-The goal was to ensure both functional correctness and defensive validation enforcement.
+#### Appointment
+- Appointment ID that cannot be altered
+- Future dates can only be used; so nothing in the past can be used with this application 
+- Description between 1-50 characters
+- Defensive copying of `Date` objects
 
 ---
+
+
 
 ## How to Run the Project
 
