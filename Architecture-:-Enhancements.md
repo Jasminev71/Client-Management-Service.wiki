@@ -1,25 +1,4 @@
 
-### Domain Models
-
-#### Contact
-- Unique contact ID (1–10 characters)
-- First and last name (1–10 characters)
-- Phone number (exactly 10 digits)
-- Address (1–30 characters)
-
-#### Task
-- Immutable task ID
-- Name  between 1-20 characters
-- Description between 1–50 characters
-
-#### Appointment
-- Appointment ID that cannot be altered
-- Future dates can only be used; so nothing in the past can be used with this application 
-- Description between 1-50 characters
-- Defensive copying of `Date` objects
-
----
-
 ## Enhancements Implemented
 I tweaked the artifact with several enhancments that include:
 
