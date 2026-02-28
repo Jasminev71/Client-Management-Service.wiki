@@ -1,7 +1,4 @@
 Welcome to the Client-Management-Service wiki!
-
-# CS 320 – Software Testing & Validation Enhancements
-
 ## Overview
 
 This artifact originates from CS 320: Software Testing, Automation, and Quality Assurance. The project includes three core domain models:
