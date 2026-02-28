@@ -1,97 +1,18 @@
 Welcome to the Client-Management-Service wiki!
 ## Overview
 
-This artifact originates from CS 320: Software Testing, Automation, and Quality Assurance. The project includes three core domain models:
 
+This artifact was the coursework I completed for CS 320. Here is the core of the application:
 - Contact  
 - Task  
 - Appointment  
 
-Each model is paired with a service layer and comprehensive JUnit tests. The purpose of this project was to enforce strict validation rules, implement reliable service logic, and verify correctness through unit testing.
 
+Each of the models is paired with a service layer and a corresponding JUNIT test. The main objective of this project was to use strict validation rules, implement enhanced service logic, and then verify that the application verifies entries through unit testing(JUNIT)
 This enhanced version improves validation consistency, test isolation, and overall code reliability.
 
 ---
 
-## Architecture
-
-### Domain Models
-
-#### Contact
-- Unique contact ID (1–10 characters)
-- First and last name (1–10 characters)
-- Phone number (exactly 10 digits)
-- Address (1–30 characters)
-
-#### Task
-- Immutable task ID
-- Name (1–20 characters)
-- Description (1–50 characters)
-
-#### Appointment
-- Immutable appointment ID
-- Future date only
-- Description (1–50 characters)
-- Defensive copying of `Date` objects
-
----
-
-## Enhancements Implemented
-
-### 1. Validation Standardization
-
-All validation logic now consistently throws:
-
-`IllegalArgumentException`
-
-This improves:
-
-- Predictability of failure behavior  
-- Test precision  
-- API clarity  
-- Defensive programming consistency  
-
----
-
-### 2. Test Isolation with `@BeforeEach`
-
-The `ContactService` uses a singleton pattern. To prevent shared state between tests:
-
-- A `clearAll()` method was added to the service  
-- `@BeforeEach` ensures each test runs with a clean in-memory database  
-
-This prevents test pollution and ensures deterministic test results.
-
----
-
-### 3. Improved Parameterized Testing
-
-Malformed CSV input was corrected in `ContactTest`.  
-Parameterized tests now:
-
-- Properly validate invalid constructor inputs  
-- Assert specific exception types  
-- Use clean, readable test data  
-
----
-
-### 4. Service Layer Improvements
-
-#### ContactService
-- Uses `ConcurrentHashMap` for thread safety  
-- Defensive null checks added  
-- Update methods validate fields via model setters  
-
-#### TaskService
-- Enforces unique IDs  
-- Throws meaningful exceptions for missing records  
-- Includes helper method for task count validation  
-
-#### AppointmentService
-- Enforces unique IDs  
-- Includes `size()` helper for test clarity  
-
----
 
 ## Testing Strategy
 
